@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trello Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo-row">
+      <div class="login-trello-logo">
+        <span></span>
+        <span></span>
+      </div>
+      <span class="login-trello-text">Trello</span>
+    </div>
+
+    <h1 class="login-title">Entre para continuar</h1>
+
+    <form id="loginForm" class="login-form" autocomplete="off">
+      <label class="login-label" for="loginUser">E-mail <span>*</span></label>
+      <input
+        id="loginUser"
+        class="login-input"
+        type="text"
+        placeholder="Insira seu e-mail"
+      />
+
+      <label class="login-keep-row">
+        <input type="checkbox" />
+        <span>Continuar conectado</span>
+        <span class="login-info-dot">i</span>
+      </label>
+
+      <input
+        id="loginPass"
+        class="login-input"
+        type="password"
+        placeholder="Insira sua senha"
+      />
+
+      <button type="submit" class="login-main-btn">Continuar</button>
+
+      <div class="login-divider-text">Ou entrar com:</div>
+
+      <button type="button" class="login-alt-btn">
+        <span class="login-alt-icon">
+          <!-- PASSKEY -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M14 7a5 5 0 1 0-9.8 1.5L2 11v3h3v3h3v3h3l1.5-1.5A5 5 0 0 0 14 7Z"
+              stroke="#172B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="7" r="1" fill="#172B4D"/>
+          </svg>
+        </span>
+        <span>Passkey</span>
+      </button>
+
+      <div class="login-divider-text">Ou prossiga com:</div>
+
+      <button type="button" class="login-alt-btn">
+        <span class="login-alt-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path
+              fill="#EA4335"
+              d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"
+            />
+            <path
+              fill="#4285F4"
+              d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.31-1.58-5.02-3.7H.96v2.33A9 9 0 0 0 9 18Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M3.98 10.72A5.41 5.41 0 0 1 3.7 9c0-.6.1-1.18.28-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.05l3.02-2.33Z"
+            />
+            <path
+              fill="#34A853"
+              d="M9 3.58c1.32 0 2.5.45 3.44 1.33l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.95l3.02 2.33c.71-2.12 2.68-3.7 5.02-3.7Z"
+            />
+          </svg>
+        </span>
+        <span>Google</span>
+      </button>
+
+      <!-- MICROSOFT -->
+      <button type="button" class="login-alt-btn">
+        <span class="login-alt-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="9" height="9" fill="#F25022"/>
+            <rect x="13" y="2" width="9" height="9" fill="#7FBA00"/>
+            <rect x="2" y="13" width="9" height="9" fill="#00A4EF"/>
+            <rect x="13" y="13" width="9" height="9" fill="#FFB900"/>
+          </svg>
+        </span>
+        <span>Microsoft</span>
+      </button>
+
+      <!-- APPLE -->
+      <button type="button" class="login-alt-btn">
+        <span class="login-alt-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#000">
+            <path d="M16.7 13.3c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.2.8-.6 0-1.7-.8-2.8-.8-1.4 0-2.8.8-3.6 2.1-1.6 2.7-.4 6.6 1.2 8.9.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.8 3-.8s1.8.8 3 .8c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-3.4Z"/>
+            <path d="M14.9 5.6c.6-.7 1-1.7.9-2.6-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5 1 0 2-.5 2.5-1.2Z"/>
+          </svg>
+        </span>
+        <span>Apple</span>
+      </button>
+
+      <!-- SLACK -->
+      <button type="button" class="login-alt-btn">
+        <span class="login-alt-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <rect x="10" y="2" width="4" height="8" rx="2" fill="#36C5F0"/>
+            <rect x="10" y="14" width="4" height="8" rx="2" fill="#2EB67D"/>
+            <rect x="2" y="10" width="8" height="4" rx="2" fill="#E01E5A"/>
+            <rect x="14" y="10" width="8" height="4" rx="2" fill="#ECB22E"/>
+          </svg>
+        </span>
+        <span>Slack</span>
+      </button>
+
+      <div class="login-links-row">
+        <a href="#">Não consegue entrar?</a>
+        <span>·</span>
+        <a href="#">Criar uma conta</a>
+      </div>
+
+      <div class="login-bottom-divider"></div>
+
+      <div class="login-atlassian">ATLASSIAN</div>
+
+      <p class="login-footer-text">
+        Uma conta para Trello, Jira, Confluence e mais.
+      </p>
+
+      <div class="login-footer-links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Aviso ao usuário</a>
+      </div>
+
+      <div class="login-error hidden" id="loginError">
+        Usuário ou senha inválidos. Use admin / admin
+      </div>
+    </form>
+  </div>
+
+  <div class="login-illustration left">
+    <div class="login-blob one"></div>
+    <div class="login-blob two"></div>
+    <div class="login-blob three"></div>
+  </div>
+
+  <div class="login-illustration right">
+    <div class="login-blob one"></div>
+    <div class="login-blob two"></div>
+    <div class="login-blob three"></div>
+  </div>
+</div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="appsToggle" title="Apps">
+          <span class="grid-icon">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <button class="brand" id="brandHome">
+          <div class="brand-logo">
+            <span></span>
+            <span></span>
+          </div>
+          <span class="brand-text">Trello</span>
+        </button>
+      </div>
+
+      <div class="topbar-center">
+        <div class="top-search-row">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="globalSearch" type="text" placeholder="Search" />
+          </div>
+
+          <div class="create-wrap">
+            <button class="create-btn" id="createBtn">Create</button>
+
+            <div class="topbar-create-menu hidden" id="createMenu">
+              <button class="create-option" id="openCreateBoardModal">
+                <span class="create-option-icon">▥</span>
+                <span class="create-option-text">
+                  <strong>Create board</strong>
+                  <small>A board is made up of cards ordered on lists. Use it to manage projects, track information, or organize anything.</small>
+                </span>
+              </button>
+
+              <button class="create-option" id="goTemplatesFromCreate">
+                <span class="create-option-icon">⊞</span>
+                <span class="create-option-text">
+                  <strong>Start with a template</strong>
+                  <small>Get started faster with a board template</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn clean-top-icon" id="announceBtn" title="Announcements">
+          <span class="trello-icon top-icon-megaphone"></span>
+        </button>
+
+        <button class="icon-btn clean-top-icon" id="notifBtn" title="Notifications">
+          <span class="trello-icon top-icon-bell"></span>
+        </button>
+
+        <button class="icon-btn clean-top-icon" id="helpBtn" title="Help">
+          <span class="trello-icon top-icon-help"></span>
+        </button>
+
+        <button class="avatar-btn" id="profileBtn">zz</button>
+      </div>
+    </header>
+
+    <main class="main-layout" id="mainLayout">
+      <aside class="sidebar" id="appSidebar">
+        <nav class="main-nav">
+          <button class="nav-item active" data-route="boards">
+            <span class="nav-icon">▥</span>
+            <span>Boards</span>
+          </button>
+
+          <button class="nav-item" data-route="templates">
+            <span class="nav-icon">⊞</span>
+            <span>Templates</span>
+          </button>
+
+          <button class="nav-item" data-route="home">
+            <span class="nav-icon">⌁</span>
+            <span>Home</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <section class="workspace-block">
+          <div class="workspace-title">Workspaces</div>
+
+          <button class="workspace-selector" id="workspaceToggle">
+            <div class="workspace-left">
+              <div class="workspace-avatar">Á</div>
+              <span>Área de trabalho do Trello</span>
+            </div>
+            <span class="workspace-chevron" id="workspaceChevron">⌄</span>
+          </button>
+
+          <div class="workspace-links" id="workspaceLinks">
+            <button class="workspace-link active-workspace-link" data-route="boards">
+              <span>▥</span>
+              <span>Boards</span>
+            </button>
+
+            <button class="workspace-link" data-route="members">
+              <span>⌘</span>
+              <span>Members</span>
+              <span class="plus-mark">＋</span>
+            </button>
+
+            <button class="workspace-link" data-route="workspace-settings">
+              <span>⚙</span>
+              <span>Settings</span>
+            </button>
+
+            <button class="workspace-link" data-route="billing">
+              <span>▭</span>
+              <span>Billing</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="content-area" id="contentArea">
+        <!-- BOARDS -->
+        <div class="page active" id="page-boards">
+          <div class="boards-classic-shell">
+
+            <section class="classic-templates-section">
+              <div class="classic-section-head">
+                <div class="classic-section-title-wrap">
+                  <h2>Most popular templates</h2>
+
+                  <div class="classic-section-subrow">
+                    <p>Get going faster with a template from the Trello community or</p>
+
+                    <select class="classic-select">
+                      <option>choose a category</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button class="classic-close-btn">✕</button>
+              </div>
+
+              <div class="classic-template-row">
+                <button class="classic-template-card" data-route="templates">
+                  <div class="classic-template-cover orange"></div>
+                  <div class="classic-template-badge">TEMPLATE</div>
+                  <div class="classic-template-name">My Tasks | Trello</div>
+                </button>
+
+                <button class="classic-template-card" data-route="templates">
+                  <div class="classic-template-cover photo"></div>
+                  <div class="classic-template-badge">TEMPLATE</div>
+                  <div class="classic-template-name">New Hire Onboarding</div>
+                </button>
+
+                <button class="classic-template-card" data-route="templates">
+                  <div class="classic-template-cover darkblue"></div>
+                  <div class="classic-template-badge">TEMPLATE</div>
+                  <div class="classic-template-name">Tier List</div>
+                </button>
+
+                <button class="classic-template-card" data-route="templates">
+                  <div class="classic-template-cover lights"></div>
+                  <div class="classic-template-badge">TEMPLATE</div>
+                  <div class="classic-template-name">Innovation Weeks</div>
+                </button>
+              </div>
+
+              <a href="#" class="classic-link">Browse the full template gallery</a>
+            </section>
+
+            <section class="classic-recent-section">
+              <h3>Recently viewed</h3>
+              <div class="classic-recent-grid" id="recentBoardsGrid"></div>
+            </section>
+
+            <section class="classic-workspace-section">
+              <h3 class="classic-workspace-label">YOUR WORKSPACES</h3>
+
+              <div class="classic-workspace-head">
+                <div class="classic-workspace-title">
+                  <div class="classic-workspace-avatar" id="classicWorkspaceAvatar">Á</div>
+                  <span id="classicWorkspaceName">Área de trabalho do Trello</span>
+                </div>
+
+                <div class="classic-workspace-actions">
+                  <button class="classic-pill-btn" data-route="boards">Boards</button>
+                  <button class="classic-pill-btn" data-route="members">Members</button>
+                  <button class="classic-pill-btn" data-route="workspace-settings">Settings</button>
+                </div>
+              </div>
+
+              <div class="classic-board-grid" id="boardGrid"></div>
+
+              <button class="classic-closed-btn">View all closed boards</button>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- TEMPLATES -->
+        <div class="page" id="page-templates">
+          <div class="templates-layout">
+            <aside class="templates-sidebar">
+              <button class="nav-item templates-nav active" data-route="templates">
+                <span class="nav-icon">⊞</span>
+                <span>Templates</span>
+              </button>
+
+              <div class="template-cats">
+                <button class="template-cat">Business</button>
+                <button class="template-cat">Design</button>
+                <button class="template-cat">Education</button>
+                <button class="template-cat">Engineering</button>
+                <button class="template-cat">Marketing</button>
+                <button class="template-cat">HR & Operations</button>
+                <button class="template-cat">Personal</button>
+                <button class="template-cat">Productivity</button>
+                <button class="template-cat">Product management</button>
+                <button class="template-cat">Project management</button>
+                <button class="template-cat">Remote work</button>
+                <button class="template-cat">Sales</button>
+                <button class="template-cat">Support</button>
+                <button class="template-cat">Team management</button>
+              </div>
+
+              <button class="nav-item templates-home-link" data-route="home">
+                <span class="nav-icon">⌁</span>
+                <span>Home</span>
+              </button>
+            </aside>
+
+            <section class="templates-main">
+              <div class="templates-top">
+                <h2>Featured categories</h2>
+                <div class="template-search">
+                  <input type="text" placeholder="Find template">
+                  <span>⌕</span>
+                </div>
+              </div>
+
+              <div class="featured-categories">
+                <button class="featured-cat"><div class="featured-box cat1"></div><span>Business</span></button>
+                <button class="featured-cat"><div class="featured-box cat2"></div><span>Design</span></button>
+                <button class="featured-cat"><div class="featured-box cat3"></div><span>Education</span></button>
+                <button class="featured-cat"><div class="featured-box cat4"></div><span>Engineering</span></button>
+                <button class="featured-cat"><div class="featured-box cat5"></div><span>Marketing</span></button>
+                <button class="featured-cat"><div class="featured-box cat6"></div><span>Project Management</span></button>
+                <button class="featured-cat"><div class="featured-box cat7"></div><span>Remote Work</span></button>
+              </div>
+
+              <section class="templates-section">
+                <h3>New and notable templates</h3>
+                <div class="template-card-grid">
+                  <button class="template-big-card"><div class="template-thumb orange"></div><div class="template-card-body"><h4>My Tasks | Trello</h4><p>Track all your to-dos in your own, private Trello board.</p></div></button>
+                  <button class="template-big-card"><div class="template-thumb photo"></div><div class="template-card-body"><h4>New Hire Onboarding</h4><p>Help new employees start strong with this onboarding template.</p></div></button>
+                  <button class="template-big-card"><div class="template-thumb darkblue"></div><div class="template-card-body"><h4>Tier List</h4><p>Use this template to create a tier list for anything you want.</p></div></button>
+                </div>
+              </section>
+            </section>
+          </div>
+        </div>
+
+        <!-- HOME -->
+        <div class="page" id="page-home">
+          <div class="home-layout">
+            <section class="home-center">
+              <div class="home-card">
+                <div class="home-card-hero">
+                  <div class="hero-illustration"></div>
+                </div>
+                <div class="home-card-content">
+                  <h2>Organize anything</h2>
+                  <p>Put everything in one place and start moving things forward with your first Trello board!</p>
+                  <button class="primary-btn" id="homeCreateWorkspaceBoard">Create a Workspace board</button>
+                  <button class="link-btn">Got it! Dismiss this.</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="home-right">
+              <section class="home-side-block">
+                <h4>Recently viewed</h4>
+                <div id="homeRecentList"></div>
+              </section>
+
+              <section class="home-side-block">
+                <h4>Links</h4>
+                <button class="home-create-board-link" id="homeCreateBoardBtn">
+                  <span class="plus-box">＋</span>
+                  <span>Create new board</span>
+                </button>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <!-- MEMBERS -->
+        <div class="page" id="page-members">
+          <div class="workspace-page-shell">
+            <div class="workspace-page-topbar">
+              <button class="workspace-page-close">✕</button>
+            </div>
+
+            <div class="workspace-page-content">
+              <h1 class="workspace-page-title">Members</h1>
+              <div class="workspace-empty-box">
+                No members to show.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="page" id="page-workspace-settings">
+          <div class="settings-shell">
+            <aside class="settings-sidebar">
+              <div class="settings-sidebar-group">
+                <div class="settings-sidebar-title">Personal Settings</div>
+
+                <button class="settings-nav-btn" data-settings-panel="profile">Profile and Visibility</button>
+                <button class="settings-nav-btn" data-settings-panel="activity">Activity</button>
+                <button class="settings-nav-btn" data-settings-panel="cards">Cards</button>
+                <button class="settings-nav-btn active" data-settings-panel="user-settings">Settings</button>
+                <button class="settings-nav-btn" data-settings-panel="labs">Labs</button>
+              </div>
+
+              <div class="settings-sidebar-divider"></div>
+
+              <div class="settings-sidebar-group">
+                <div class="settings-sidebar-title">Workspace</div>
+
+                <div class="settings-workspace-row">
+                  <div class="settings-workspace-mini" id="settingsWorkspaceMini">Á</div>
+                  <span id="settingsWorkspaceNameSide">Área de trabalho do Trello</span>
+                </div>
+
+                <button class="settings-nav-btn" data-route="boards">Boards</button>
+                <button class="settings-nav-btn" data-route="members">Members</button>
+                <button class="settings-nav-btn active" data-settings-panel="workspace-settings">Settings</button>
+                <button class="settings-nav-btn">Power-Ups <span class="settings-nav-badge">PREMIUM</span></button>
+                <button class="settings-nav-btn" data-route="billing">Billing</button>
+                <button class="settings-nav-btn">Export <span class="settings-nav-badge">PREMIUM</span></button>
+              </div>
+            </aside>
+
+            <section class="settings-content">
+              <div class="settings-content-inner">
+
+                <!-- WORKSPACE SETTINGS -->
+                <div class="settings-panel" id="workspace-settings-panel">
+                  <h1 class="settings-page-title">Workspace settings</h1>
+
+                  <div class="settings-workspace-header">
+                    <div class="settings-workspace-avatar" id="settingsWorkspaceAvatar">Á</div>
+                    <div class="settings-workspace-meta">
+                      <h2>
+                        <span id="settingsWorkspaceTitle">Área de trabalho do Trello</span>
+                        <button class="settings-edit-name-btn" id="renameWorkspaceBtn" title="Rename">✎</button>
+                      </h2>
+
+                      <div class="rename-workspace-inline hidden" id="renameWorkspaceInline">
+                        <input id="renameWorkspaceInput" class="rename-workspace-input" type="text" />
+                        <div class="rename-workspace-actions">
+                          <button class="rename-save-btn" id="saveWorkspaceRename">Save</button>
+                          <button class="rename-cancel-btn" id="cancelWorkspaceRename">Cancel</button>
+                        </div>
+                      </div>
+
+                      <div class="settings-workspace-sub">
+                        <span class="settings-premium-tag">Premium</span>
+                        <span class="settings-lock-tag">🔒 Private</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">AI <span class="settings-nav-badge">PREMIUM</span></h3>
+                        <p>AI is deactivated</p>
+                        <small>AI is an artificial intelligence tool to help generate, improve, and summarize content while writing on Trello.</small>
+                      </div>
+                      <button class="settings-toggle" id="workspaceAiToggle"></button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">Workspace visibility</h3>
+                        <p>🔒 Private – This Workspace is private. It's not indexed or visible to those outside the Workspace.</p>
+                      </div>
+                      <button class="settings-action-btn">Change</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">Workspace membership restrictions</h3>
+                        <p>Anyone can be added to this Workspace.</p>
+                      </div>
+                      <button class="settings-action-btn">Change</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">Board creation restrictions</h3>
+                        <div class="settings-list-lines">
+                          <p>🌐 Any Workspace member can create public boards.</p>
+                          <p>👥 Any Workspace member can create Workspace visible boards.</p>
+                          <p>🔒 Any Workspace member can create private boards.</p>
+                        </div>
+                      </div>
+                      <button class="settings-action-btn">Change</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">Board deletion restrictions</h3>
+                        <div class="settings-list-lines">
+                          <p>🌐 Any Workspace member can delete public boards.</p>
+                          <p>👥 Any Workspace member can delete Workspace visible boards.</p>
+                          <p>🔒 Any Workspace member can delete private boards.</p>
+                        </div>
+                      </div>
+                      <button class="settings-action-btn">Change</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">Sharing boards with guests</h3>
+                        <p>Anybody can send or receive invitations to boards in this Workspace.</p>
+                      </div>
+                      <button class="settings-action-btn">Change</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">Slack workspaces restrictions</h3>
+                        <p>Any Workspace member can link and unlink this Trello Workspace with Slack workspaces.</p>
+                      </div>
+                      <button class="settings-action-btn">Change</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section settings-bottom-space">
+                    <div class="settings-section-row">
+                      <div class="settings-section-text">
+                        <h3 class="settings-section-title">Slack workspaces linking</h3>
+                        <p>Link your Slack and Trello Workspaces together to collaborate on Trello projects from within Slack.</p>
+                        <a href="#" class="settings-inline-link">Learn more.</a>
+                      </div>
+                      <button class="settings-action-btn">Add to Slack</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- USER SETTINGS -->
+                <div class="settings-panel hidden" id="user-settings-panel">
+                  <h1 class="settings-page-title">Settings</h1>
+
+                  <div class="settings-note-box">
+                    <p>Some settings can only be changed from your Atlassian account.</p>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Language and region</h3>
+                    <button class="settings-link-btn">Change language ↗</button>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Email notifications</h3>
+
+                    <div class="settings-subtitle">Frequency</div>
+                    <div class="settings-muted">
+                      Email notifications can be sent "Instantly" (as soon as they occur) or "Periodically" (hourly). If you'd like to opt-out of all notification emails, set the frequency as "Never".
+                    </div>
+
+                    <div class="settings-radio-group" id="emailFrequencyGroup">
+                      <label class="settings-radio"><input type="radio" name="emailFrequency" value="never"> Never</label>
+                      <label class="settings-radio"><input type="radio" name="emailFrequency" value="periodically"> Periodically</label>
+                      <label class="settings-radio"><input type="radio" name="emailFrequency" value="instantly"> Instantly</label>
+                    </div>
+
+                    <div class="settings-subtitle">Email notification preferences</div>
+                    <div class="settings-muted">
+                      These preferences only apply to email notifications for boards, lists, and cards you're watching.
+                    </div>
+
+                    <div class="settings-check-group">
+                      <label class="settings-check"><input type="checkbox" id="notifSelectAll"> <span>Select all</span></label>
+                      <label class="settings-check"><input type="checkbox" class="notif-pref" value="comments"> <span>Comments <small>New comments added on cards you're watching</small></span></label>
+                      <label class="settings-check"><input type="checkbox" class="notif-pref" value="dueDates"> <span>Due dates <small>Due dates are added, changed, or approaching on a card you're watching</small></span></label>
+                      <label class="settings-check"><input type="checkbox" class="notif-pref" value="removed"> <span>You're removed from a card <small>Someone removes you as a member from a card</small></span></label>
+                      <label class="settings-check"><input type="checkbox" class="notif-pref" value="attachments"> <span>Attachments added <small>Files or links added to cards you're watching</small></span></label>
+                      <label class="settings-check"><input type="checkbox" class="notif-pref" value="cardsCreated"> <span>Cards created <small>New cards created on boards you're watching</small></span></label>
+                      <label class="settings-check"><input type="checkbox" class="notif-pref" value="cardsMoved"> <span>Cards moved <small>Cards you're watching are moved between lists or boards</small></span></label>
+                      <label class="settings-check"><input type="checkbox" class="notif-pref" value="cardsArchived"> <span>Cards archived <small>Cards you're watching are archived (or unarchived)</small></span></label>
+                    </div>
+
+                    <div style="margin-top:16px;">
+                      <button class="settings-link-btn">Allow desktop notifications</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Suggestions</h3>
+                    <div class="settings-muted">While you use Trello, you'll get suggestions for actions that you do often, or have done recently.</div>
+                    <div style="margin-top:12px;">
+                      <button class="settings-link-btn" id="disableSuggestionsBtn">Disable suggestions</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Marketing emails</h3>
+                    <button class="settings-link-btn">Manage email preferences ↗</button>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Cookie preferences</h3>
+                    <button class="settings-link-btn">Manage cookie preferences</button>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Accessibility</h3>
+
+                    <div class="settings-subtitle">Colorblind friendly mode</div>
+                    <div class="settings-muted">Enabling colorblind friendly mode will add symbols to all labels across all boards on your Trello account.</div>
+                    <div style="margin-top:10px;">
+                      <button class="settings-toggle" id="colorblindToggle"></button>
+                    </div>
+
+                    <div class="settings-subtitle" style="margin-top:18px;">Keyboard shortcuts</div>
+                    <div class="settings-muted">Enable keyboard shortcuts</div>
+                    <div style="margin-top:10px;">
+                      <button class="settings-toggle active" id="keyboardToggle"></button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Applications</h3>
+                    <div class="settings-muted">No applications are using your Trello account.</div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Sessions</h3>
+                    <div class="settings-muted">Log out of one or all of your other devices.</div>
+                    <div style="margin-top:12px;">
+                      <button class="settings-link-btn">Manage your recent devices ↗</button>
+                    </div>
+
+                    <div class="settings-subtitle" style="margin-top:18px;">Two-step verification</div>
+                    <div class="settings-muted">Keep your account extra secure with a second login step.</div>
+                    <div style="margin-top:10px;">
+                      <button class="settings-link-btn">Configure two-step verification ↗</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Personal data export</h3>
+                    <div class="settings-muted">Download a .json file containing your personal information that's stored in Trello.</div>
+                    <div style="margin-top:12px;">
+                      <button class="settings-link-btn">Download personal data</button>
+                    </div>
+                  </div>
+
+                  <div class="settings-section">
+                    <h3 class="settings-section-title">Trello Support</h3>
+                    <div class="settings-muted">Trello support may ask you to download a support bundle using the button below.</div>
+
+                    <div class="settings-danger-box">
+                      This .zip may include personal or sensitive information. Only share it with Trello support.
+                    </div>
+
+                    <button class="settings-link-btn">Download support bundle</button>
+                  </div>
+
+                  <div class="settings-section settings-bottom-space">
+                    <h3 class="settings-section-title">Account</h3>
+                    <button class="settings-link-btn">Manage or delete your Atlassian account. ↗</button>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- USER SETTINGS -->
+        <div class="page" id="page-user-settings">
+          <div class="workspace-page-shell">
+            <div class="workspace-page-topbar">
+              <button class="workspace-page-close">✕</button>
+            </div>
+
+            <div class="workspace-page-layout">
+              <aside class="workspace-page-sidebar">
+                <div class="workspace-page-group">
+                  <div class="workspace-page-group-title">Personal Settings</div>
+                  <button class="workspace-page-link" data-personal-page="profile">Profile and Visibility</button>
+                  <button class="workspace-page-link" data-personal-page="activity">Activity</button>
+                  <button class="workspace-page-link active" data-personal-page="cards">Cards</button>
+                  <button class="workspace-page-link" data-personal-page="settings">Settings</button>
+                  <button class="workspace-page-link" data-personal-page="labs">Labs</button>
+                </div>
+
+                <div class="workspace-page-divider"></div>
+
+                <div class="workspace-page-group">
+                  <div class="workspace-page-group-title">Workspace</div>
+
+                  <div class="workspace-page-workspace-row">
+                    <div class="workspace-page-workspace-avatar" id="cardsWorkspaceAvatar">Á</div>
+                    <span id="cardsWorkspaceName">Área de trabalho do Trello</span>
+                  </div>
+
+                  <button class="workspace-page-link" data-route="boards">Boards</button>
+                  <button class="workspace-page-link" data-route="members">Members</button>
+                  <button class="workspace-page-link" data-route="workspace-settings">Settings</button>
+                  <button class="workspace-page-link">Power-Ups</button>
+                  <button class="workspace-page-link" data-route="billing">Billing</button>
+                  <button class="workspace-page-link">Export</button>
+                </div>
+              </aside>
+
+              <section class="workspace-page-main">
+
+                <div class="personal-panel hidden" id="personal-profile-panel">
+                  <h1 class="workspace-page-title">Profile and Visibility</h1>
+                  <div class="workspace-empty-box">Profile page em construção.</div>
+                </div>
+
+                <div class="personal-panel hidden" id="personal-activity-panel">
+                  <h1 class="workspace-page-title">Activity</h1>
+                  <div class="workspace-empty-box">Activity page em construção.</div>
+                </div>
+
+                <div class="personal-panel active" id="personal-cards-panel">
+                  <div class="cards-page-top">
+                    <h1 class="workspace-page-title">Cards</h1>
+
+                    <div class="cards-page-actions">
+                      <button class="cards-sort-btn">Sort by due date ⌄</button>
+                      <button class="cards-filter-btn">☰ Filter cards</button>
+                      <button class="cards-clear-btn">Clear filters</button>
+                    </div>
+                  </div>
+
+                  <div class="cards-empty-state">
+                    No visible cards. You must be added to a card for it to appear here.
+                  </div>
+                </div>
+
+                <div class="personal-panel hidden" id="personal-settings-panel">
+                  <div class="settings-page-header">
+                    <h1>Settings</h1>
+                  </div>
+
+                  <div class="blue-info-box">
+                    <strong>Some settings can only be changed from your Atlassian account.</strong>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Language and region</h2>
+                    <button class="small-dark-btn">Change language ↗</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Email notifications</h2>
+
+                    <div class="settings-row-title small-title">Frequency</div>
+                    <div class="settings-row-sub">
+                      Email notifications can be sent 'Instantly' (as soon as they occur) or 'Periodically' (hourly). If you'd like to opt-out of all notification emails, set the frequency as 'Never'.
+                    </div>
+
+                    <div class="radio-group" id="emailFrequencyGroupUser">
+                      <label class="radio-line">
+                        <input type="radio" name="emailFrequencyUser" value="never">
+                        <span>Never</span>
+                      </label>
+
+                      <label class="radio-line">
+                        <input type="radio" name="emailFrequencyUser" value="periodically">
+                        <span>Periodically</span>
+                      </label>
+
+                      <label class="radio-line">
+                        <input type="radio" name="emailFrequencyUser" value="instantly">
+                        <span>Instantly</span>
+                      </label>
+                    </div>
+
+                    <div class="settings-row-title small-title">Email notification preferences</div>
+                    <div class="settings-row-sub">
+                      These preferences only apply to email notifications for boards, lists, and cards you're watching.
+                    </div>
+
+                    <div class="checkbox-list">
+                      <label class="check-line"><input type="checkbox" id="notifSelectAllUser"><span>Select all</span></label>
+                      <label class="check-line"><input type="checkbox" class="notif-pref-user" value="comments"><span>Comments</span></label>
+                      <label class="check-line"><input type="checkbox" class="notif-pref-user" value="dueDates"><span>Due dates</span></label>
+                      <label class="check-line"><input type="checkbox" class="notif-pref-user" value="removed"><span>You're removed from a card</span></label>
+                      <label class="check-line"><input type="checkbox" class="notif-pref-user" value="attachments"><span>Attachments added</span></label>
+                      <label class="check-line"><input type="checkbox" class="notif-pref-user" value="cardsCreated"><span>Cards created</span></label>
+                      <label class="check-line"><input type="checkbox" class="notif-pref-user" value="cardsMoved"><span>Cards moved</span></label>
+                      <label class="check-line"><input type="checkbox" class="notif-pref-user" value="cardsArchived"><span>Cards archived</span></label>
+                    </div>
+
+                    <button class="small-dark-btn">Allow desktop notifications</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Suggestions</h2>
+                    <div class="settings-row-sub">While you use Trello, you'll get suggestions for actions that you do often, or have done recently.</div>
+                    <button class="small-dark-btn" id="disableSuggestionsBtnUser">Disable suggestions</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Marketing emails</h2>
+                    <button class="small-dark-btn">Manage email preferences ↗</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Cookie preferences</h2>
+                    <button class="small-dark-btn">Manage cookie preferences</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Accessibility</h2>
+
+                    <div class="settings-row-title small-title">Colorblind friendly mode</div>
+                    <div class="settings-row-sub">Enabling colorblind friendly mode will add symbols to all labels across all boards on your Trello account.</div>
+                    <label class="switch block-switch">
+                      <input type="checkbox" id="colorblindModeToggleUser">
+                      <span class="switch-slider"></span>
+                    </label>
+
+                    <div class="settings-row-title small-title">Keyboard shortcuts</div>
+                    <div class="settings-row-sub">Enable keyboard shortcuts</div>
+                    <label class="switch block-switch">
+                      <input type="checkbox" id="keyboardShortcutsToggleUser" checked>
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Applications</h2>
+                    <div class="settings-row-sub">No applications are using your Trello account.</div>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Sessions</h2>
+                    <div class="settings-row-sub">Log out of one or all of your other devices.</div>
+                    <button class="small-dark-btn">Manage your recent devices ↗</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Two-step verification</h2>
+                    <div class="settings-row-sub">Keep your account extra secure with a second login step.</div>
+                    <button class="small-dark-btn">Configure two-step verification ↗</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Personal data export</h2>
+                    <div class="settings-row-sub">Download a .json file containing your personal information that's stored in Trello.</div>
+                    <button class="small-dark-btn">Download personal data</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Trello Support</h2>
+                    <div class="warning-box">This .zip may include personal or sensitive information. Only share it with Trello support.</div>
+                    <button class="small-dark-btn">Download support bundle</button>
+                  </div>
+
+                  <div class="settings-block">
+                    <h2>Account</h2>
+                    <button class="small-dark-btn">Manage or delete your Atlassian account ↗</button>
+                  </div>
+                </div>
+
+                <div class="personal-panel hidden" id="personal-labs-panel">
+                  <h1 class="workspace-page-title">Labs</h1>
+                  <div class="workspace-empty-box">Labs page em construção.</div>
+                </div>
+
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILLING -->
+        <div class="page" id="page-billing">
+          <div class="workspace-billing-shell">
+            <div class="workspace-page-topbar">
+              <button class="workspace-page-close">✕</button>
+            </div>
+
+            <div class="workspace-billing-content">
+              <h1 class="workspace-page-title">Billing</h1>
+
+              <div class="billing-layout">
+                <aside class="billing-left-card">
+                  <div class="billing-left-icon">🗂</div>
+                  <h2>Upgrade to capture, organize, and tackle your to-dos from anywhere</h2>
+
+                  <ul class="billing-feature-list">
+                    <li><strong>Planner</strong><span>Drag and drop cards on a calendar to block any available time.</span></li>
+                    <li><strong>Collapsible lists and list colors</strong><span>Collapse and expand lists. Choose different colors for each list.</span></li>
+                    <li><strong>Mirror cards</strong><span>Mirror cards to view or edit from different boards.</span></li>
+                    <li><strong>AI</strong><span>Let AI handle summaries, due dates, descriptions, checklists, and more.</span></li>
+                    <li><strong>Unlimited automations</strong><span>Automate your workflow with no code.</span></li>
+                    <li><strong>Unlimited boards</strong><span>Organize and manage as many projects as you want.</span></li>
+                  </ul>
+
+                  <div class="billing-left-links">
+                    <a href="#">Contact support</a>
+                    <a href="#">Learn more</a>
+                  </div>
+                </aside>
+
+                <section class="billing-main-card">
+                  <div class="billing-trial-banner">
+                    This Workspace has a Trello Premium free trial!
+                  </div>
+
+                  <div class="billing-head-row">
+                    <h2>Choose plan</h2>
+                    <a href="#">Compare plans</a>
+                  </div>
+
+                  <div class="billing-plan-grid">
+                    <button class="billing-plan-card">
+                      <div class="billing-plan-name">Trello Standard</div>
+                      <div class="billing-plan-price">$5 <span>USD</span></div>
+                      <small>Per user per month billed annually<br>($6 billed monthly)</small>
+                    </button>
+
+                    <button class="billing-plan-card active">
+                      <div class="billing-plan-name">Trello Premium</div>
+                      <div class="billing-plan-price">$10 <span>USD</span></div>
+                      <small>Per user per month billed annually<br>($12.50 billed monthly)</small>
+                    </button>
+                  </div>
+
+                  <div class="billing-section">
+                    <h3>Payment information</h3>
+                    <div class="billing-step">STEP 1 OF 2</div>
+
+                    <div class="billing-form">
+                      <label>
+                        <span>Card Number *</span>
+                        <input type="text" placeholder="4111 1111 1111 1111">
+                      </label>
+
+                      <div class="billing-form-row">
+                        <label>
+                          <span>Expiration Date *</span>
+                          <input type="text" placeholder="MM/YY">
+                        </label>
+
+                        <label>
+                          <span>CVV *</span>
+                          <input type="text" placeholder="3 digits">
+                        </label>
+                      </div>
+
+                      <div class="billing-form-row billing-form-row-large">
+                        <label>
+                          <span>Country *</span>
+                          <select>
+                            <option>United States</option>
+                          </select>
+                        </label>
+
+                        <label>
+                          <span>ZIP/Postal Code *</span>
+                          <input type="text" placeholder="90210">
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="billing-section">
+                    <div class="billing-summary-head">
+                      <h3>Billing summary</h3>
+                      <div class="billing-cycle">
+                        <span>Billing cycle</span>
+                        <label><input type="radio" name="cycle"> Monthly</label>
+                        <label><input type="radio" name="cycle" checked> Annually</label>
+                      </div>
+                    </div>
+
+                    <div class="billing-summary-lines">
+                      <div><span>1 Trello annual license</span><strong>$119.99 USD each</strong></div>
+                      <div><span>Sales Tax</span><strong>$0.00 USD</strong></div>
+                      <div class="billing-total"><span>Total</span><strong>$119.99 USD</strong></div>
+                    </div>
+
+                    <button class="billing-confirm-btn">Next: Confirm payment</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+            <!-- BOARD VIEW -->
+      <div class="page" id="page-board-view">
+        <div class="board-shell" id="boardShell">
+          <aside class="board-left-panel">
+            <div class="board-left-top">
+              <div class="board-left-title-row">
+                <strong>Inbox</strong>
+                <div class="board-left-top-icons">
+                  <button class="board-mini-icon" title="Filter">
+                    <span class="trello-icon icon-filter"></span>
+                  </button>
+                  <button class="board-mini-icon" title="More">
+                    <span class="trello-icon icon-more"></span>
+                  </button>
+                </div>
+              </div>
+
+              <button class="add-card-input-fake" id="inboxAddCardBtn">Add a card</button>
+            </div>
+
+            <div class="board-left-promo">
+              <h4>Consolidate your to-dos</h4>
+              <p>Email it, say it, forward it — however it comes, get it into Trello fast.</p>
+
+              <div class="board-left-apps">
+                <button class="circle-app">✉</button>
+                <button class="circle-app">🌐</button>
+                <button class="circle-app">📱</button>
+                <button class="circle-app">💬</button>
+              </div>
+            </div>
+
+            <div class="board-left-footer">🔒 Inbox is only visible to you</div>
+          </aside>
+
+          <section class="board-main">
+            <div class="board-topbar">
+              <div class="board-topbar-left">
+                <div class="board-name-row">
+                  <h2 id="boardViewTitle">Meu quadro do Trello</h2>
+
+                  <div class="views-wrap">
+                    <button class="board-top-btn views-btn" id="viewsToggle">
+                      <span class="trello-icon icon-board"></span>
+                      <span class="views-label">Board</span>
+                      <span class="trello-icon icon-chevron-down small"></span>
+                    </button>
+
+                    <div class="views-menu hidden" id="viewsMenu">
+                      <div class="views-header">
+                        <strong>Views</strong>
+                        <button class="ghost-icon-btn small-x" id="closeViewsMenu">✕</button>
+                      </div>
+
+                      <div class="premium-callout">
+                        <span class="premium-badge">PREMIUM</span>
+                        <h4>See your work in a new way</h4>
+                        <p>Views are only available to Premium Workspaces.</p>
+                      </div>
+
+                      <button class="views-option active">
+                        <span class="trello-icon icon-board"></span>
+                        <span>Board</span>
+                      </button>
+                      <button class="views-option">
+                        <span class="trello-icon icon-table"></span>
+                        <span>Table</span>
+                      </button>
+                      <button class="views-option">
+                        <span class="trello-icon icon-calendar"></span>
+                        <span>Calendar</span>
+                      </button>
+                      <button class="views-option">
+                        <span class="trello-icon icon-dashboard"></span>
+                        <span>Dashboard</span>
+                      </button>
+                      <button class="views-option">
+                        <span class="trello-icon icon-timeline"></span>
+                        <span>Timeline</span>
+                      </button>
+                      <button class="views-option">
+                        <span class="trello-icon icon-map"></span>
+                        <span>Map</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="board-topbar-right">
+                <div class="board-avatar-mini">zz</div>
+
+                <button class="board-top-icon" title="Power-Ups">
+                  <span class="trello-icon icon-powerup"></span>
+                </button>
+
+                <button class="board-top-icon" title="Automation">
+                  <span class="trello-icon icon-bolt"></span>
+                </button>
+
+                <button class="board-top-icon" title="Filter">
+                  <span class="trello-icon icon-filter"></span>
+                </button>
+
+                <button class="board-top-icon" title="Star">
+                  <span class="trello-icon icon-star"></span>
+                </button>
+
+                <button class="board-top-icon" title="Lock">
+                  <span class="trello-icon icon-lock"></span>
+                </button>
+
+                <button class="share-board-btn">
+                  <span class="trello-icon icon-members dark"></span>
+                  <span>Share</span>
+                </button>
+
+                <button class="board-top-icon" id="boardMenuToggle" title="Menu">
+                  <span class="trello-icon icon-more"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="board-columns-area" id="boardColumnsArea"></div>
+
+            <div class="board-bottom-switcher">
+              <button class="bottom-switch-btn">
+                <span class="trello-icon icon-inbox"></span>
+                <span>Inbox</span>
+              </button>
+
+              <button class="bottom-switch-btn">
+                <span class="trello-icon icon-calendar"></span>
+                <span>Planner</span>
+              </button>
+
+              <button class="bottom-switch-btn active">
+                <span class="trello-icon icon-board"></span>
+                <span>Board</span>
+              </button>
+
+              <button class="bottom-switch-btn special">
+                <span class="trello-icon icon-switch"></span>
+                <span>Switch boards</span>
+              </button>
+            </div>
+          </section>
+
+          <aside class="board-side-menu hidden" id="boardSideMenu">
+            <div class="board-side-header">
+              <strong>Menu</strong>
+              <button class="ghost-icon-btn small-x" id="closeBoardSideMenu">✕</button>
+            </div>
+
+            <div class="board-side-user">zz</div>
+
+            <div class="board-side-group">
+              <button class="board-side-link">Share</button>
+            </div>
+
+            <div class="board-side-divider"></div>
+
+            <div class="board-side-group">
+              <button class="board-side-link">
+                <span>About this board</span>
+                <small>Add a description to your board</small>
+              </button>
+              <button class="board-side-link">Visibility: Private</button>
+              <button class="board-side-link">Print, export, and share</button>
+              <button class="board-side-link">Star</button>
+            </div>
+
+            <div class="board-side-divider"></div>
+
+            <div class="board-side-group">
+              <button class="board-side-link">Settings</button>
+              <button class="board-side-link">Change background</button>
+              <button class="board-side-link">Custom Fields</button>
+            </div>
+
+            <div class="board-side-divider"></div>
+
+            <div class="board-side-group">
+              <button class="board-side-link">Automation</button>
+              <button class="board-side-link">Power-Ups</button>
+              <button class="board-side-link">Labels</button>
+              <button class="board-side-link">Stickers</button>
+              <button class="board-side-link">Make template</button>
+              <button class="board-side-link">Activity</button>
+              <button class="board-side-link">Archived items</button>
+            </div>
+
+            <div class="board-side-divider"></div>
+
+            <div class="board-side-group">
+              <button class="board-side-link">Watch</button>
+              <button class="board-side-link" id="collapseListsBtn">Collapse all lists</button>
+              <button class="board-side-link">Copy board</button>
+              <button class="board-side-link">Email-to-board</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- APPS MENU -->
+  <div class="floating-menu hidden" id="appsMenu">
+    <div class="apps-panel">
+      <div class="apps-top">
+        <button class="apps-square active">◫</button>
+        <div class="brand brand-small">
+          <div class="brand-logo"><span></span><span></span></div>
+          <span class="brand-text">Trello</span>
+        </div>
+      </div>
+
+      <div class="apps-content">
+        <button class="apps-home-tile"><span class="apps-home-icon">⌂</span><span>Home</span></button>
+        <button class="apps-product-tile"><div class="brand-logo"><span></span><span></span></div><span>Trello</span></button>
+
+        <div class="apps-divider"></div>
+        <div class="apps-subtitle">Recommended for your team</div>
+
+        <div class="app-reco-list">
+          <button class="app-reco-item"><span class="app-dot yellow"></span><span class="app-reco-text"><strong>Jira Service Management</strong><small>Collaborative IT service management</small></span><span class="app-more">⋯</span></button>
+          <button class="app-reco-item"><span class="app-dot purple"></span><span class="app-reco-text"><strong>Jira Product Discovery</strong><small>Prioritize, collaborate, and deliver new ideas</small></span><span class="app-more">⋯</span></button>
+          <button class="app-reco-item"><span class="app-dot blue"></span><span class="app-reco-text"><strong>Confluence</strong><small>Document collaboration</small></span><span class="app-more">⋯</span></button>
+        </div>
+
+        <button class="more-apps-btn"><span class="apps-home-icon">▦</span><span>More Atlassian apps</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMALL MENUS -->
+  <div class="floating-menu hidden" id="announceMenu">
+    <div class="small-pop">
+      <button>Share your thoughts on Trello</button>
+      <button>Contact support <span>↗</span></button>
+    </div>
+  </div>
+
+  <div class="floating-menu hidden" id="notifMenu">
+    <div class="notif-panel">
+      <div class="notif-header">
+        <h3>Notifications</h3>
+        <div class="notif-actions">
+          <span>Only show unread</span>
+          <div class="toggle-switch on"><div class="toggle-dot"></div></div>
+          <span>⋮</span>
+        </div>
+      </div>
+
+      <div class="notif-divider"></div>
+
+      <div class="notif-empty">
+        <div class="wolf-circle">🐺</div>
+        <h4>No unread notifications</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-menu hidden" id="helpMenu">
+    <div class="help-panel">
+      <div class="help-image"></div>
+      <h4>New to Trello? Check out the guide</h4>
+      <a href="#">Get a new tip.</a>
+      <div class="help-divider"></div>
+      <div class="help-links">
+        <a href="#">Pricing</a>
+        <a href="#">Apps</a>
+        <a href="#">Blog</a>
+        <a href="#">Privacy</a>
+        <a href="#">Notice at Collection</a>
+        <a href="#">More...</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-menu hidden" id="profileMenu">
+    <div class="profile-panel">
+      <div class="profile-section">
+        <div class="profile-label">ACCOUNT</div>
+        <div class="profile-user-row">
+          <div class="profile-avatar-big">ZZ</div>
+          <div>
+            <div class="profile-name">zé zin</div>
+            <div class="profile-email">zezin1636@gmail.com</div>
+          </div>
+        </div>
+        <button class="profile-link">Switch accounts</button>
+        <button class="profile-link external-link">Manage account <span>↗</span></button>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div class="profile-section">
+        <div class="profile-label">TRELLO</div>
+        <button class="profile-link">Profile and visibility</button>
+        <button class="profile-link">Activity</button>
+        <button class="profile-link">Cards</button>
+        <button class="profile-link" id="openUserSettingsBtn">Settings</button>
+        <button class="profile-link with-badge"><span>Labs</span><span class="labs-badge">Labs</span></button>
+        <button class="profile-link external-drop"><span>Theme</span><span>›</span></button>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div class="profile-section">
+        <button class="profile-link">Create Workspace</button>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div class="profile-section">
+        <button class="profile-link">Help</button>
+        <button class="profile-link">Shortcuts</button>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div class="profile-section">
+        <button class="profile-link">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE BOARD -->
+  <div class="modal-overlay hidden" id="createBoardOverlay"></div>
+
+  <div class="create-board-modal hidden" id="createBoardModal">
+    <div class="create-board-header">
+      <button class="icon-btn modal-nav-btn" id="createBoardBackBtn">‹</button>
+      <h3>Create board</h3>
+      <button class="icon-btn modal-close-btn" id="closeCreateBoardModal">✕</button>
+    </div>
+
+    <div class="create-board-preview-wrap">
+      <div class="create-board-preview bg-photo-1" id="boardPreview">
+        <div class="mini-board">
+          <div class="mini-col">
+            <div class="mini-card line"></div>
+            <div class="mini-card line"></div>
+            <div class="mini-card line short"></div>
+          </div>
+          <div class="mini-col">
+            <div class="mini-card line"></div>
+            <div class="mini-card line"></div>
+          </div>
+          <div class="mini-col">
+            <div class="mini-card line"></div>
+            <div class="mini-card line"></div>
+            <div class="mini-card line"></div>
+            <div class="mini-card line short"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="create-board-section">
+      <div class="label-title">Background</div>
+      <div class="bg-picker-grid">
+        <button class="bg-thumb bg-photo-1 active" data-bg="bg-photo-1"></button>
+        <button class="bg-thumb bg-photo-2" data-bg="bg-photo-2"></button>
+        <button class="bg-thumb bg-photo-3" data-bg="bg-photo-3"></button>
+        <button class="bg-thumb bg-photo-4" data-bg="bg-photo-4"></button>
+
+        <button class="bg-color color-1" data-bg="color-1"></button>
+        <button class="bg-color color-2" data-bg="color-2"></button>
+        <button class="bg-color color-3" data-bg="color-3"></button>
+        <button class="bg-color color-4" data-bg="color-4"></button>
+        <button class="bg-color color-5" data-bg="color-5"></button>
+        <button class="bg-color more-bg" data-bg="color-6">…</button>
+      </div>
+    </div>
+
+    <div class="create-board-section">
+      <label class="label-title" for="boardTitleInput">Board title <span class="required">*</span></label>
+      <input id="boardTitleInput" class="board-input invalid" type="text" />
+      <div class="input-error" id="boardTitleError">👋 Board title is required</div>
+    </div>
+
+    <div class="create-board-section">
+      <div class="label-title">Visibility</div>
+
+      <div class="visibility-wrap">
+        <button class="visibility-select" id="visibilityToggle">
+          <span id="visibilitySelected">Workspace</span>
+          <span>⌄</span>
+        </button>
+
+        <div class="visibility-dropdown hidden" id="visibilityDropdown">
+          <button class="visibility-option" data-value="Private">
+            <div class="visibility-option-left">
+              <div class="vis-icon">🔒</div>
+              <div>
+                <div class="vis-title">Private</div>
+                <div class="vis-desc">Board members and Área de trabalho do Trello Workspace admins can see and edit this board.</div>
+              </div>
+            </div>
+          </button>
+
+          <button class="visibility-option active" data-value="Workspace">
+            <div class="visibility-option-left">
+              <div class="vis-icon">⌘</div>
+              <div>
+                <div class="vis-title">Workspace</div>
+                <div class="vis-desc">All members of the Área de trabalho do Trello Workspace can see and edit this board.</div>
+              </div>
+            </div>
+          </button>
+
+          <button class="visibility-option" data-value="Public">
+            <div class="visibility-option-left">
+              <div class="vis-icon">🌐</div>
+              <div>
+                <div class="vis-title">Public</div>
+                <div class="vis-desc">Anyone on the internet can see this board. Only board members can edit.</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="create-board-actions">
+      <button class="create-submit-btn disabled" id="submitCreateBoard">Create</button>
+      <button class="create-template-btn">Start with a template</button>
+    </div>
+
+    <div class="premium-box">
+      <span class="premium-badge">PREMIUM</span>
+      <div class="premium-title">Create unlimited boards in Premium</div>
+      <div class="premium-text">Free Workspaces can only have up to 10 boards.</div>
+    </div>
+
+    <div class="create-board-footer">
+      By using images from Unsplash, you agree to their
+      <a href="#">license</a> and <a href="#">Terms of Service</a>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
